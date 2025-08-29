@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="css/bootstrap.min.css" />
+        <link rel="stylesheet" href="css/index.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+        <title>BeautyGlow - Login</title>
+    </head>
+<body>
+   
+    
+
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <div class="text-center mb-4">
+                <i class="fas fa-spa fa-3x text-primary mb-3"></i>
+                <h2 class="fw-bold text-primary">Welcome to BeautyGlow</h2>
+                <p class="text-muted">Sign in to access all beauty products</p>
+            </div>
+            
+            <!-- Toggle Buttons -->
+            <div class="text-center mb-4">
+                <button class="btn btn-outline-primary me-2" id="signInBtn" onclick="showSignIn()">
+                    <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                </button>
+                <button class="btn btn-outline-secondary" id="registerBtn" onclick="showRegister()">
+                    <i class="fas fa-user-plus me-2"></i>Register
+                </button>
+            </div>
+            
+            <!-- Sign In Form -->
+            <form id="signInForm" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                        <input type="email" class="form-control" id="email" required>
+                        <div class="invalid-feedback">
+                            Please enter a valid email address
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        <input type="password" class="form-control" id="password" required>
+                        <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <div class="invalid-feedback">
+                            Please enter your password
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-100 mb-3">
+                    <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                </button>
+                
+                <div class="text-center">
+                    <small class="text-muted">
+                        <i class="fas fa-info-circle me-1"></i>
+                        For testing: admin@test.com / 123456
+                    </small>
+                </div>
+            </form>
+            
+            <!-- Register Form -->
+            <form id="registerForm" class="needs-validation d-none" novalidate>
+                <div class="mb-3">
+                    <label for="regName" class="form-label">Full Name</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                        <input type="text" class="form-control" id="regName" required>
+                        <div class="invalid-feedback">
+                            Please enter your full name
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="regEmail" class="form-label">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                        <input type="email" class="form-control" id="regEmail" required>
+                        <div class="invalid-feedback">
+                            Please enter a valid email address
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="regPassword" class="form-label">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        <input type="password" class="form-control" id="regPassword" required>
+                        <button class="btn btn-outline-secondary" type="button" id="toggleRegPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <div class="invalid-feedback">
+                            Please enter a password
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-100 mb-3">
+                    <i class="fas fa-user-plus me-2"></i>Register
+                </button>
+            </form>
+            
+            <div class="text-center mt-3">
+                <a href="index.html" class="text-decoration-none">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/index.js"></script>
+    <script>
+         // Sign In Form Handler
+        document.getElementById('signInForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Check for admin login
+            if (email === 'admin@test.com' && password === '123456') {
+                localStorage.setItem('userType', 'admin');
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userName', 'Admin');
+                // mark login success to show welcome message on home
+                localStorage.setItem('justLoggedInName', 'Admin');
+                
+                Swal.fire('Success', 'Welcome back, Admin!', 'success').then(() => {
+                    window.location.href = 'index.html';
+                });
+                return;
+            }
+            
+            // Check for customer login
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                localStorage.setItem('userType', 'customer');
+                localStorage.setItem('userEmail', user.email);
+                localStorage.setItem('userName', user.name);
+                // mark login success to show welcome message on home
+                localStorage.setItem('justLoggedInName', user.name);
+                
+                Swal.fire('Success', `Welcome back, ${user.name}!`, 'success').then(() => {
+                    window.location.href = 'index.html';
+                });
+            } else {
+                Swal.fire('Error', 'Invalid email or password', 'error');
+            }
+        });
+
+        // Register Form Handler
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            
+            // Check if user already exists
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const existingUser = users.find(u => u.email === email);
+            
+            if (existingUser) {
+                Swal.fire('Error', 'User with this email already exists', 'error');
+                return;
+            }
+            
+            // Add new user
+            users.push({ name, email, password });
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            Swal.fire('Success', 'Registration successful! Please sign in.', 'success').then(() => {
+                showSignIn();
+                document.getElementById('registerForm').reset();
+            });
+        });
+
+
+        
+        function checkAuth() {
+            const userType = localStorage.getItem('userType');
+            const userName = localStorage.getItem('userName');
+            const userEmail = localStorage.getItem('userEmail');
+            
+            if (userType && userEmail) {
+                // User is logged in
+                document.getElementById('loginBtn').style.display = 'none';
+                document.getElementById('logoutBtn').style.display = 'block';
+                document.getElementById('userInfo').style.display = 'block';
+                document.getElementById('userName').textContent = userName || userEmail;
+                
+                // Show admin features if admin
+                if (userType === 'admin') {
+                    document.getElementById('adminOnly').style.display = 'block';
+                }
+            } else {
+                // User is not logged in
+                document.getElementById('loginBtn').style.display = 'block';
+                document.getElementById('logoutBtn').style.display = 'none';
+                document.getElementById('userInfo').style.display = 'none';
+                document.getElementById('adminOnly').style.display = 'none';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('userType');
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('userName');
+            Swal.fire('Success', 'Logged out successfully', 'success').then(() => {
+                window.location.reload();
+            });
+        }
+
+
+
+       
+    </script>
+</body>
+</html>

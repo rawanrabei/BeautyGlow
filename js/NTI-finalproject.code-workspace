@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"path": "D:/"
+		}
+	],
+	"settings": {
+		"liveServer.settings.port": 5516,
+		"liveServer.settings.multiRootWorkspaceName": "NTI-finalproject"
+	}
+}

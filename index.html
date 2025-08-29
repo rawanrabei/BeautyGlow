@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/index.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="icon" href="" />
+    <title>BeautyGlow - Home</title>
+  </head>
+  <body>
+    <!-- Welcome Popup -->
+    <div class="welcome-popup" id="welcomePopup">
+      <div class="welcome-popup-content">
+        <button class="welcome-popup-close" onclick="closeWelcomePopup()">
+          ×
+        </button>
+        <div class="welcome-popup-logo">BeautyGlow</div>
+        <h2 class="welcome-popup-title">
+          WELCOME TO <span class="highlight">THE CLUB!</span>
+        </h2>
+        <p class="welcome-popup-message">
+          Thank you for visiting BeautyGlow! Discover our amazing collection of
+          beauty products and get exclusive offers.
+        </p>
+        <div class="welcome-popup-buttons">
+          <a
+            href="products.html"
+            class="welcome-popup-btn welcome-popup-btn-primary"
+            >SHOP NEW ARRIVALS</a
+          >
+          <button
+            class="welcome-popup-btn welcome-popup-btn-secondary"
+            onclick="closeWelcomePopup()"
+          >
+            CONTINUE SHOPPING
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav
+      class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top beauty-navbar"
+    >
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+          <i class="fas fa-spa me-2"></i>BeautyGlow
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">
+                <i class="fas fa-home me-1"></i>Home
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">
+                <i class="fas fa-info-circle me-1"></i>About
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="products.html">
+                <i class="fas fa-box me-1"></i>Products
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="skincare.html">
+                <i class="fas fa-spa me-1"></i>Skincare
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="makeup.html">
+                <i class="fas fa-palette me-1"></i>Makeup
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="haircare.html">
+                <i class="fas fa-cut me-1"></i>Hair Care
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="fragrance.html">
+                <i class="fas fa-spray-can me-1"></i>Fragrance
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="cart.html">
+                <i class="fas fa-shopping-cart me-1"></i>Cart
+                <span id="cartCount" class="badge bg-danger ms-1">0</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">
+                <i class="fas fa-envelope me-1"></i>Contact
+              </a>
+            </li>
+          </ul>
+          <ul class="navbar-nav">
+            <li class="nav-item" id="userInfo" style="display: none">
+              <span class="navbar-text me-3">
+                <i class="fas fa-user me-1"></i>
+                <span id="userName">User</span>
+              </span>
+            </li>
+            <li class="nav-item" id="loginBtn">
+              <a class="btn btn-light btn-sm" href="login.html">
+                <i class="fas fa-sign-in-alt me-1"></i>Login
+              </a>
+            </li>
+            <li class="nav-item" id="logoutBtn" style="display: none">
+              <button class="btn btn-outline-light btn-sm" onclick="logout()">
+                <i class="fas fa-sign-out-alt me-1"></i>Logout
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Three Items Section (Between Navbar and Carousel) -->
+    <section class="three-items-section py-5">
+      <div class="container">
+        <div class="row g-4">
+          <!-- Item 1: Image from left side with entrance -->
+          <div class="col-lg-4 col-md-6">
+            <div
+              class="item-card item-card-image enter-left"
+              data-aos=""
+              data-aos-delay=""
+            >
+              <div class="item-image">
+                <img
+                  src="images/makeup9.jpg"
+                  alt="Beauty Products"
+                  class="img-fluid rounded"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2: Text with typing animation -->
+          <div class="col-lg-4 col-md-6">
+            <div
+              class="item-card item-card-text"
+              data-aos="fade-up"
+              data-aos-delay="400"
+            >
+              <div class="typing-container">
+                <h3 class="typing-title">Discover Your Beauty</h3>
+                <div class="typing-text" id="typingText">
+                  <span class="typing-cursor">|</span>
+                </div>
+                <p class="typing-subtitle">
+                  Find curated skincare and makeup tips, routines, and products
+                  crafted to suit every skin type and style.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3: Image on right with same style as left and entrance -->
+          <div class="col-lg-4 col-md-6">
+            <div
+              class="item-card item-card-image enter-right"
+              data-aos=""
+              data-aos-delay=""
+            >
+              <div class="item-image">
+                <img
+                  src="images/makeup8.jpg"
+                  alt="Premium Beauty"
+                  class="img-fluid rounded"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Home Content -->
+    <div id="homeContent">
+      <!-- Video Section (moved above carousel) -->
+      <section class="video-section py-5 bg-light">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-6">
+              <h2 class="section-title mb-4">Watch Our Story</h2>
+              <p class="lead text-muted mb-4">
+                Discover the journey behind BeautyGlow and how we're
+                revolutionizing beauty care with premium products and expert
+                consultation.
+              </p>
+              <div class="video-features">
+                <div class="video-feature-item">
+                  <i class="fas fa-check-circle text-primary me-2"></i>
+                  <span>Premium Quality Products</span>
+                </div>
+                <div class="video-feature-item">
+                  <i class="fas fa-check-circle text-primary me-2"></i>
+                  <span>Expert Beauty Consultation</span>
+                </div>
+                <div class="video-feature-item">
+                  <i class="fas fa-check-circle text-primary me-2"></i>
+                  <span>Worldwide Shipping</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="video-container">
+                <div class="video-placeholder">
+                  <video
+                    class="brand-video"
+                    controls
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                  >
+                    <source src="videos/video.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hero Section with Swiper -->
+      <div class="hero-section">
+        <div class="swiper hero-swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="hero-slide bg-primary text-white">
+                <div class="container">
+                  <div class="row align-items-center min-vh-50">
+                    <div class="col-lg-6">
+                      <h1 class="display-4 fw-bold mb-3">
+                        Discover Your Natural Beauty
+                      </h1>
+                      <p class="lead mb-4">
+                        Premium makeup and skincare products to enhance your
+                        natural glow and boost your confidence.
+                      </p>
+                      <a href="products.html" class="btn btn-light btn-lg">
+                        <i class="fas fa-shopping-bag me-2"></i>Shop Now
+                      </a>
+                    </div>
+                    <div class="col-lg-6 text-center">
+                      <i class="fas fa-spa fa-8x opacity-50"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="hero-slide bg-success text-white">
+                <div class="container">
+                  <div class="row align-items-center min-vh-50">
+                    <div class="col-lg-6">
+                      <h1 class="display-4 fw-bold mb-3">
+                        Hot 🔥 Beauty Deals
+                      </h1>
+                      <p class="lead mb-4">
+                        Exclusive discounts on premium beauty products for
+                        radiant skin and stunning makeup looks
+                      </p>
+                      <a href="products.html" class="btn btn-light btn-lg">
+                        <i class="fas fa-tags me-2"></i>Shop Deals
+                      </a>
+                    </div>
+                    <div class="col-lg-6 text-center">
+                      <i class="fas fa-percentage fa-8x opacity-50"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="hero-slide bg-warning text-dark">
+                <div class="container">
+                  <div class="row align-items-center min-vh-50">
+                    <div class="col-lg-6">
+                      <h1 class="display-4 fw-bold mb-3">
+                        Expert Beauty Consultation
+                      </h1>
+                      <p class="lead mb-4">
+                        Get personalized beauty advice from our certified beauty
+                        consultants and dermatologists
+                      </p>
+                      <a href="contact.html" class="btn btn-dark btn-lg">
+                        <i class="fas fa-user-md me-2"></i>Book Consultation
+                      </a>
+                    </div>
+                    <div class="col-lg-6 text-center">
+                      <i class="fas fa-user-md fa-8x opacity-50"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
+        </div>
+      </div>
+
+      <!-- Features Section -->
+      <section class="features-section py-5">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+              <div class="feature-card text-center p-4">
+                <i class="fas fa-shipping-fast fa-3x text-primary mb-3"></i>
+                <h5>Free Shipping</h5>
+                <p class="text-muted">Free shipping on orders over $50</p>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div class="feature-card text-center p-4">
+                <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+                <h5>Quality Guarantee</h5>
+                <p class="text-muted">100% authentic products guaranteed</p>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div class="feature-card text-center p-4">
+                <i class="fas fa-undo fa-3x text-primary mb-3"></i>
+                <h5>Easy Returns</h5>
+                <p class="text-muted">30-day return policy</p>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div class="feature-card text-center p-4">
+                <i class="fas fa-headset fa-3x text-primary mb-3"></i>
+                <h5>24/7 Support</h5>
+                <p class="text-muted">Round-the-clock customer support</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="promo-mosaic-section py-5">
+        <div class="container">
+          <div class="row">
+            <div class="col-12 text-center mb-4">
+              <h2 class="fw-bold section-title">Discover More</h2>
+              <p class="text-muted mb-0">
+                Explore routines, heroes, and must‑tries
+              </p>
+            </div>
+          </div>
+          <div class="promo-grid">
+            <a href="skincare.html" class="promo-card span-2">
+              <img src="images/makeup4.jpg" alt="Ceramide Strength" />
+              <div class="promo-overlay">
+                <h5>Rice Glow, Ceramide Strength</h5>
+              </div>
+            </a>
+
+            <a href="skincare.html" class="promo-card">
+              <img src="images/bink.png" alt="From Dull to Dewy" />
+              <div class="promo-overlay">
+                <h5>From Dull to Dewy</h5>
+              </div>
+            </a>
+
+            <a href="makeup.html" class="promo-card">
+              <img
+                src="images/skincare1.jpg"
+                alt="Peptides for Every Concern"
+              />
+              <div class="promo-overlay">
+                <h5>Peptides for Every Concern</h5>
+              </div>
+            </a>
+
+            <a href="skincare.html" class="promo-card span-2">
+              <img src="images/sea.jpg" alt="Korean Youth Renewal" />
+              <div class="promo-overlay">
+                <h5>Korean Youth Renewal</h5>
+              </div>
+            </a>
+
+            <a href="skincare.html" class="promo-card">
+              <img src="images/m3.jpg" alt="Glass Skin Hydration" />
+              <div class="promo-overlay">
+                <h5>Glass Skin Hydration</h5>
+              </div>
+            </a>
+
+            <a href="skincare.html" class="promo-card">
+              <img src="images/makeup7.jpg" alt="Sensitive Skin's Hero" />
+              <div class="promo-overlay">
+                <h5>Sensitive Skin's Hero</h5>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5 bg-light">
+        <div class="container">
+          <h2 class="text-center mb-5 fw-bold section-title">
+            Shop by Category
+          </h2>
+          <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+              <div
+                class="category-card text-center p-4"
+                onclick="window.location.href='skincare.html'"
+              >
+                <i class="fas fa-spa fa-4x text-primary mb-3"></i>
+                <h5>Skincare</h5>
+                <p class="text-muted">Nourish and protect your skin</p>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div
+                class="category-card text-center p-4"
+                onclick="window.location.href='makeup.html'"
+              >
+                <i class="fas fa-palette fa-4x text-primary mb-3"></i>
+                <h5>Makeup</h5>
+                <p class="text-muted">Enhance your natural beauty</p>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div
+                class="category-card text-center p-4"
+                onclick="window.location.href='haircare.html'"
+              >
+                <i class="fas fa-cut fa-4x text-primary mb-3"></i>
+                <h5>Hair Care</h5>
+                <p class="text-muted">Healthy, beautiful hair</p>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div
+                class="category-card text-center p-4"
+                onclick="window.location.href='fragrance.html'"
+              >
+                <i class="fas fa-spray-can fa-4x text-primary mb-3"></i>
+                <h5>Fragrance</h5>
+                <p class="text-muted">Signature scents for every mood</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5">
+        <div >
+          <h2 class="text-center mb-5 fw-bold section-title">Browse Fast</h2>
+          <div class="row g-5 justify-content-center px-5">
+            <div class="col-lg">
+              <div class="row g-4" id="homeSkincare"></div>
+            </div>
+         
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section class="py-5 bg-light">
+        <div class="container">
+          <h2 class="text-center mb-5 fw-bold section-title">
+            What Our Customers Say
+          </h2>
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="testimonial-card p-4">
+                <div class="testimonial-content">
+                  <p>
+                    "Amazing products! My skin has never looked better. The
+                    customer service is exceptional."
+                  </p>
+                  <div class="testimonial-author">
+                    <img
+                      class="author-avatar-img"
+                      src="images/girl1.jpg"
+                      alt="Customer avatar"
+                    />
+                    <div>
+                      <strong>Sarah Johnson</strong>
+                      <small class="text-muted d-block"
+                        >Beauty Enthusiast</small
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="testimonial-card p-4">
+                <div class="testimonial-content">
+                  <p>
+                    "The makeup products are high-quality and long-lasting. I
+                    love the variety of shades available."
+                  </p>
+                  <div class="testimonial-author">
+                    <img
+                      class="author-avatar-img"
+                      src="images/girl2.jpg"
+                      alt="Customer avatar"
+                    />
+                    <div>
+                      <strong>Emily Davis</strong>
+                      <small class="text-muted d-block">Makeup Artist</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="testimonial-card p-4">
+                <div class="testimonial-content">
+                  <p>
+                    "Fast shipping and authentic products. BeautyGlow has become
+                    my go-to beauty destination."
+                  </p>
+                  <div class="testimonial-author">
+                    <img
+                      class="author-avatar-img"
+                      src="images/girl3.jpg"
+                      alt="Customer avatar"
+                    />
+                    <div>
+                      <strong>Maria Rodriguez</strong>
+                      <small class="text-muted d-block">Fashion Blogger</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <h5 class="mb-3">BeautyGlow</h5>
+            <p class="mb-3">
+              Discover your natural beauty with our premium makeup and skincare
+              products. Quality, cruelty-free, and dermatologist-tested.
+            </p>
+            <div class="social-links">
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="text-white"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <h6 class="mb-3">Products</h6>
+            <ul class="list-unstyled">
+              <li>
+                <a
+                  href="products.html#skincare"
+                  class="text-white-50 text-decoration-none"
+                  >Skincare</a
+                >
+              </li>
+              <li>
+                <a
+                  href="products.html#makeup"
+                  class="text-white-50 text-decoration-none"
+                  >Makeup</a
+                >
+              </li>
+              <li>
+                <a
+                  href="products.html#haircare"
+                  class="text-white-50 text-decoration-none"
+                  >Hair Care</a
+                >
+              </li>
+              <li>
+                <a
+                  href="products.html#fragrance"
+                  class="text-white-50 text-decoration-none"
+                  >Fragrance</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <h6 class="mb-3">Support</h6>
+            <ul class="list-unstyled">
+              <li>
+                <a
+                  href="contact.html"
+                  class="text-white-50 text-decoration-none"
+                  >Contact Us</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-white-50 text-decoration-none">FAQs</a>
+              </li>
+              <li>
+                <a href="#" class="text-white-50 text-decoration-none"
+                  >Shipping Info</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-white-50 text-decoration-none"
+                  >Returns</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <h6 class="mb-3">Company</h6>
+            <ul class="list-unstyled">
+              <li>
+                <a href="about.html" class="text-white-50 text-decoration-none"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-white-50 text-decoration-none"
+                  >Careers</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-white-50 text-decoration-none">Press</a>
+              </li>
+              <li>
+                <a href="#" class="text-white-50 text-decoration-none"
+                  >Sustainability</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <hr class="my-4" />
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <p class="mb-0">
+              Copyright © 2024 BeautyGlow. All rights reserved.
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p class="mb-0">
+              Developed by
+              <a href="#" class="text-white text-decoration-none"
+                >BeautyGlow Team</a
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/multi-page.js"></script>
+    <script>
+      AOS.init({
+        duration: 1000,
+        easing: "ease-in-out",
+        once: true,
+      });
+
+      function typeWriter(element, text, speed = 100) {
+        let i = 0;
+        element.innerHTML = "";
+
+        function type() {
+          if (i < text.length) {
+            element.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+          } else {
+            element.innerHTML += '<span class="typing-cursor">|</span>';
+          }
+        }
+        type();
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const typingElement = document.getElementById("typingText");
+        const texts = [
+          "Transform your beauty routine with premium products",
+          "Expert consultation for personalized care",
+          "Discover your natural glow today",
+        ];
+
+        let currentTextIndex = 0;
+
+        function cycleTexts() {
+          typeWriter(typingElement, texts[currentTextIndex], 50);
+          currentTextIndex = (currentTextIndex + 1) % texts.length;
+        }
+
+        cycleTexts();
+
+        setInterval(cycleTexts, 4000);
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const video = document.querySelector(".brand-video");
+        if (video) {
+          const skipSeconds = 2;
+          video.addEventListener(
+            "loadedmetadata",
+            () => {
+              try {
+                if (!isNaN(video.duration) && video.duration > skipSeconds) {
+                  video.currentTime = skipSeconds;
+                }
+              } catch (e) {}
+            },
+            { once: true }
+          );
+
+          const tryPlay = () => {
+            video.play().catch(() => {});
+          };
+
+          tryPlay();
+          ["click", "touchstart"].forEach((evt) =>
+            document.addEventListener(evt, tryPlay, { once: true })
+          );
+        }
+
+        renderCategorySection("homeSkincare", "Skincare", 4, 4);
+        renderCategorySection("homeMakeup", "Makeup", 4, 4);
+        renderCategorySection("homeHair", "Hair Care", 4, 4);
+        renderCategorySection("homeFragrance", "Fragrance", 4, 4);
+      });
+
+      (function () {
+        const name = localStorage.getItem("justLoggedInName");
+        if (name) {
+          Swal.fire({
+            title: "WELCOME TO THE CLUB! ✨",
+            text: `Happy to see you, ${name}. Enjoy shopping!`,
+            icon: "success",
+            confirmButtonText: "Shop New Arrivals",
+            showCancelButton: true,
+            cancelButtonText: "Continue Shopping",
+          }).then((result) => {
+            if (result.isConfirmed) {
+              window.location.href = "products.html";
+            }
+          });
+
+          localStorage.removeItem("justLoggedInName");
+        }
+      })();
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const leftCard = document.querySelector(".enter-left");
+        const rightCard = document.querySelector(".enter-right");
+
+        setTimeout(() => {
+          leftCard && leftCard.classList.add("is-visible");
+          rightCard && rightCard.classList.add("is-visible");
+        }, 150);
+      });
+
+      (function () {
+        const navbar = document.querySelector(".beauty-navbar");
+        if (!navbar) return;
+        const onScroll = () => {
+          if (window.scrollY > 10) {
+            navbar.classList.add("navbar-scrolled");
+          } else {
+            navbar.classList.remove("navbar-scrolled");
+          }
+        };
+        onScroll();
+        window.addEventListener("scroll", onScroll);
+      })();
+    </script>
+  </body>
+</html>

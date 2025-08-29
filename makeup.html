@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="css/bootstrap.min.css" />
+        <link rel="stylesheet" href="css/index.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+        <title>BeautyGlow - Makeup</title>
+    </head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-spa me-2"></i>BeautyGlow
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">
+                            <i class="fas fa-info-circle me-1"></i>About
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">
+                            <i class="fas fa-box me-1"></i>Products
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="skincare.html">
+                            <i class="fas fa-spa me-1"></i>Skincare
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="makeup.html">
+                            <i class="fas fa-palette me-1"></i>Makeup
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="haircare.html">
+                            <i class="fas fa-cut me-1"></i>Hair Care
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="fragrance.html">
+                            <i class="fas fa-spray-can me-1"></i>Fragrance
+                        </a>
+                    </li>
+                    <li class="nav-item" id="adminOnly" style="display: none;">
+                        <a class="nav-link" href="add-product.html">
+                            <i class="fas fa-plus me-1"></i>Add Product
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">
+                            <i class="fas fa-shopping-cart me-1"></i>Cart
+                            <span id="cartCount" class="badge bg-danger ms-1">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">
+                            <i class="fas fa-envelope me-1"></i>Contact
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item" id="userInfo" style="display: none;">
+                        <span class="navbar-text me-3">
+                            <i class="fas fa-user me-1"></i>
+                            <span id="userName">User</span>
+                        </span>
+                    </li>
+                    <li class="nav-item" id="loginBtn">
+                        <a class="btn btn-light btn-sm" href="login.html">
+                            <i class="fas fa-sign-in-alt me-1"></i>Login
+                        </a>
+                    </li>
+                    <li class="nav-item" id="logoutBtn" style="display: none;">
+                        <button class="btn btn-outline-light btn-sm" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-1"></i>Logout
+                        </button>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container py-5">
+        <section class="category-hero mb-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6 hero-copy">
+                    <nav class="small text-muted mb-2">Home / Makeup</nav>
+                    <h2 class="mb-3">Makeup</h2>
+                    <p class="text-muted mb-0">From skin-like bases to bold lips, find long‑wear formulas and timeless shades.</p>
+                </div>
+                                  <div class="col-lg-6">
+                      <div class="hero-image">
+                          <img src="images/Makeup hero.jpg" alt="Makeup hero">
+                      </div>
+                  </div>
+            </div>
+        </section>
+        <div class="row g-4" id="makeupProductsContainer">
+            <!-- Makeup products will be loaded here -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-5 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="mb-3">BeautyGlow</h5>
+                    <p class="mb-3">Discover your natural beauty with our premium makeup and skincare products. Quality, cruelty-free, and dermatologist-tested.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Products</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="skincare.html" class="text-white-50 text-decoration-none">Skincare</a></li>
+                        <li><a href="makeup.html" class="text-white-50 text-decoration-none">Makeup</a></li>
+                        <li><a href="haircare.html" class="text-white-50 text-decoration-none">Hair Care</a></li>
+                        <li><a href="fragrance.html" class="text-white-50 text-decoration-none">Fragrance</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="contact.html" class="text-white-50 text-decoration-none">Contact Us</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">FAQs</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Shipping Info</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Returns</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Company</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-white-50 text-decoration-none">About Us</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Careers</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Press</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Sustainability</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">Developed by <a href="#" class="text-white text-decoration-none">BeautyGlow Team</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/multi-page.js"></script>
+    <script>
+        // Load makeup products
+        function loadMakeupProducts() {
+            const container = document.getElementById('makeupProductsContainer');
+            if (!container) return;
+            const makeupProducts = products.filter(product => product.category === 'Makeup');
+            if (makeupProducts.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12 text-center">
+                        <i class="fas fa-palette fa-4x text-muted mb-3"></i>
+                        <h4>No Makeup Products Available</h4>
+                        <p class="text-muted">Check back soon for new makeup products!</p>
+                    </div>
+                `;
+                return;
+            }
+            renderProductsWithShowMore('makeupProductsContainer', makeupProducts, 8, 8);
+        }
+
+        // Check user authentication status
+        function checkAuth() {
+            const userType = localStorage.getItem('userType');
+            const userName = localStorage.getItem('userName');
+            const userEmail = localStorage.getItem('userEmail');
+            
+            if (userType && userEmail) {
+                // User is logged in
+                document.getElementById('loginBtn').style.display = 'none';
+                document.getElementById('logoutBtn').style.display = 'block';
+                document.getElementById('userInfo').style.display = 'block';
+                document.getElementById('userName').textContent = userName || userEmail;
+                
+                // Show admin features if admin
+                if (userType === 'admin') {
+                    document.getElementById('adminOnly').style.display = 'block';
+                }
+            } else {
+                // User is not logged in
+                document.getElementById('loginBtn').style.display = 'block';
+                document.getElementById('logoutBtn').style.display = 'none';
+                document.getElementById('userInfo').style.display = 'none';
+                document.getElementById('adminOnly').style.display = 'none';
+            }
+        }
+
+        function logout() {
+            Swal.fire({
+                title: 'Confirm Logout',
+                text: 'Are you sure you want to logout?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    localStorage.removeItem('userType');
+                    localStorage.removeItem('userEmail');
+                    localStorage.removeItem('userName');
+                    Swal.fire('Success', 'Logged out successfully', 'success').then(() => {
+                        window.location.reload();
+                    });
+                }
+            });
+        }
+
+
+
+        document.addEventListener('DOMContentLoaded', function(){
+            checkAuth();
+            updateCartCount();
+            loadMakeupProducts();
+        });
+    </script>
+</body>
+</html>
+
